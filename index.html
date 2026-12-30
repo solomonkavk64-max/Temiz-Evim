@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Temiz Evim - Temizlik & Randevu Platformu</title>
+  <title>Temiz Evim — Türkiye'nin Temizlik Platformu</title>
   <meta name="theme-color" content="#0d9488" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,181 +14,202 @@
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 pb-24">
+<body class="bg-slate-50 text-slate-800 pb-20 md:pb-10">
 
-  <!-- ÜST BAR -->
-  <header class="bg-white sticky top-0 z-30 border-b border-slate-100 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <img src="./logo.png" alt="Temiz Evim Logo" onerror="this.style.display='none'" class="w-9 h-9 rounded-xl object-cover shadow-sm border border-slate-100" />
-      <div>
-        <h1 class="font-bold text-lg leading-tight text-slate-900">Temiz Evim</h1>
-        <p id="roleBadge" class="text-xs text-teal-600 font-medium">Misafir Modu</p>
+  <!-- ÜST MENÜ (ARMUT DÜZENİ - TEMİZLİK ODAKLI) -->
+  <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <img src="./logo.png" alt="Temiz Evim" onerror="this.style.display='none'" class="w-9 h-9 rounded-xl object-cover border border-slate-100" />
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">Temiz Evim</span>
+          <span id="roleBadge" class="hidden sm:inline-block ml-2 text-[11px] font-semibold bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">Temizlik Ağı</span>
+        </div>
       </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <button id="logoutBtn" onclick="handleSignOut()" class="hidden text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1.5 rounded-full">
-        Çıkış
-      </button>
-      <button id="authBtn" onclick="openAuthModal()" class="text-sm font-semibold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full hover:bg-teal-100 transition">
-        Giriş Yap
-      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <button onclick="scrollToSection('servicesSection')" class="hover:text-teal-700 transition">Ev Temizliği</button>
+        <button onclick="scrollToSection('servicesSection')" class="hover:text-teal-700 transition">Ofis & İş Yeri</button>
+        <button onclick="scrollToSection('providersSection')" class="hover:text-teal-700 transition">Uzmanlar</button>
+        <button onclick="switchTab('bookings')" class="hover:text-teal-700 transition">Randevularım</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openAuthModal('company')" class="hidden sm:inline-flex text-xs font-bold text-teal-700 border border-teal-600 px-3.5 py-2 rounded-lg hover:bg-teal-50 transition">
+          Hizmet Ver
+        </button>
+        <button id="logoutBtn" onclick="handleSignOut()" class="hidden text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-2 rounded-lg hover:bg-slate-200">
+          Çıkış
+        </button>
+        <button id="authBtn" onclick="openAuthModal('customer')" class="text-xs sm:text-sm font-bold text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-700 transition shadow-sm">
+          Giriş
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ANA İÇERİK -->
-  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+  <!-- SEKME 1: ANA SAYFA -->
+  <div id="tab-home">
+    <!-- HERO ALANI -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+      <img src="./banner.jpeg" alt="Temiz Evim" onerror="this.src='https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80'"
+        class="absolute inset-0 w-full h-full object-cover opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-900/70 to-slate-950/85"></div>
 
-    <!-- SEKME 1: ANA SAYFA -->
-    <div id="tab-home" class="space-y-5">
+      <div class="relative max-w-4xl mx-auto px-4 py-14 md:py-20 text-center space-y-5">
+        <p id="welcomeText" class="inline-block text-xs font-semibold bg-white/15 backdrop-blur px-3 py-1 rounded-full text-teal-200">
+          Bireysel Uzmanlar & Onaylı Temizlik Firmaları
+        </p>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+          Evin Tertemiz, Kafan Rahat
+        </h1>
+        <p class="text-sm md:text-base text-slate-200 max-w-2xl mx-auto">
+          İhtiyacın olan temizlik hizmetini seç, tarih ve saat belirle; puanlı uzmanlardan veya firmalardan hızlıca randevu al.
+        </p>
 
-      <!-- Hoş Geldiniz & Arama -->
-      <section>
-        <h2 id="welcomeText" class="text-xl font-bold text-slate-900">Merhaba! 👋</h2>
-        <p class="text-sm text-slate-500 mt-0.5">Bugün evinizi kim temizlesin?</p>
-        <div class="mt-3 relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-          <input type="text" id="searchInput" oninput="filterProviders()" placeholder="Hizmet veya temizlikçi ara..."
-            class="w-full bg-white border border-slate-200 rounded-2xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
+        <!-- ARAMA ÇUBUĞU -->
+        <div class="max-w-2xl mx-auto bg-white p-1.5 rounded-xl shadow-xl flex flex-col sm:flex-row gap-1.5 text-slate-800">
+          <div class="flex-1 flex items-center gap-2 px-3 py-2">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            <input id="heroSearch" type="text" oninput="syncAndFilter(this.value)"
+              placeholder="Hangi temizlik hizmetine ihtiyacın var? (Örn: 3+1, koltuk, inşaat)"
+              class="w-full text-sm focus:outline-none" />
+          </div>
+          <button onclick="openBookingModal(null, 'Ev Temizliği', 1, 900)"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-lg transition shrink-0">
+            Hemen Randevu Al
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 space-y-12">
+
+      <!-- HAFTANIN TEMİZLİK HİZMETLERİ -->
+      <section id="servicesSection">
+        <div class="flex items-end justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900">Temizlik Hizmetleri</h2>
+            <p class="text-xs md:text-sm text-slate-500">Sabit başlangıç fiyatları ve onaylı profiller</p>
+          </div>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- ÖNE ÇIKAN UZMANLAR & FİRMALAR -->
+      <section id="providersSection">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl md:text-2xl font-bold text-slate-900">Öne Çıkan Uzmanlar & Firmalar</h2>
+            <p id="providerCount" class="text-xs text-slate-500"></p>
+          </div>
+        </div>
+        <div id="providersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- NASIL ÇALIŞIR -->
+      <section class="bg-white border border-slate-200/80 rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-1.5">
+          <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-sm">1</span>
+          <h3 class="font-bold text-slate-900">Hizmet & Ev Tipi Seç</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">1+1, 2+1, 3+1 veya ofis/inşaat sonrası seçenekleriyle tahmini tutarı anında gör.</p>
+        </div>
+        <div class="space-y-1.5">
+          <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-sm">2</span>
+          <h3 class="font-bold text-slate-900">Uzman veya Firma Eşleş</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Bireysel temizlikçiler veya kurumsal temizlik firmaları arasından seçim yap.</p>
+        </div>
+        <div class="space-y-1.5">
+          <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 font-bold flex items-center justify-center text-sm">3</span>
+          <h3 class="font-bold text-slate-900">Takip Et & Değerlendir</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Randevu durumunu İşlerim panelinden izle, temizlik sonrası puan ver.</p>
         </div>
       </section>
 
-      <!-- Kampanya Tanıtım Banner'ı -->
-      <section class="relative overflow-hidden bg-teal-900 text-white rounded-2xl aspect-[16/9] shadow-sm flex items-end p-4">
-        <img src="./banner.jpeg" alt="Temiz Evim Tanıtım" onerror="this.src='https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80'" class="absolute inset-0 w-full h-full object-cover opacity-85" />
-        <div class="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-900/40 to-transparent"></div>
-        <div class="relative z-10 w-full">
-          <span class="text-[10px] font-bold uppercase tracking-wider bg-teal-500/90 text-white px-2 py-0.5 rounded-full">Yeni Kampanya</span>
-          <h3 class="text-base font-bold mt-1 text-white drop-shadow-sm">%20 Hoş Geldin İndirimi</h3>
-          <p class="text-xs text-teal-100/90 mt-0.5">Güvenilir bireysel temizlikçiler ve kurumsal firmalar</p>
-        </div>
-      </section>
+    </main>
+  </div>
 
-      <!-- Hizmet Kategorileri -->
-      <section>
-        <h3 class="font-bold text-slate-900 mb-2.5 text-sm">Hizmetlerimiz</h3>
-        <div id="servicesList" class="grid grid-cols-4 gap-2.5 text-center">
-          <div class="col-span-4 text-xs text-slate-400 py-4">Yükleniyor...</div>
-        </div>
-      </section>
-
-      <!-- Öne Çıkan Uzmanlar -->
-      <section>
-        <div class="flex items-center justify-between mb-2.5">
-          <h3 class="font-bold text-slate-900 text-sm">Öne Çıkan Uzmanlar</h3>
-          <span id="providerCount" class="text-xs font-semibold text-teal-600"></span>
-        </div>
-        <div id="providersList" class="space-y-3"></div>
-      </section>
+  <!-- SEKME 2: RANDEVULAR & İŞLER -->
+  <section id="tab-bookings" class="hidden max-w-4xl mx-auto px-4 py-8 space-y-5">
+    <div class="flex items-center justify-between">
+      <h2 class="text-2xl font-bold text-slate-900">Randevular & Gelen İşler</h2>
+      <button onclick="loadBookings()" class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-2 rounded-lg">Yenile</button>
     </div>
 
-    <!-- SEKME 2: RANDEVULARIM / İŞLERİM PANELİ -->
-    <div id="tab-bookings" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-slate-900">Randevular & İşler</h2>
-        <button onclick="loadBookings()" class="text-xs font-semibold text-teal-600 flex items-center gap-1">
-          <i data-lucide="refresh-cw" class="w-3 h-3"></i> Yenile
-        </button>
+    <div id="providerStats" class="hidden grid-cols-3 gap-3">
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <p class="text-xs text-slate-500">Toplam Kayıt</p>
+        <p id="statCount" class="text-xl font-extrabold text-slate-900 mt-1">0</p>
       </div>
-
-      <!-- Uzman / Firma İstatistik Kartları -->
-      <div id="providerStats" class="hidden grid grid-cols-3 gap-2 bg-white p-3 rounded-2xl border border-slate-100 shadow-sm">
-        <div class="text-center p-2 bg-teal-50/50 rounded-xl">
-          <p class="text-[10px] text-slate-500">Bugün</p>
-          <p id="statJobs" class="font-bold text-teal-700 text-sm">2 İş</p>
-        </div>
-        <div class="text-center p-2 bg-teal-50/50 rounded-xl">
-          <p class="text-[10px] text-slate-500">Kazanç</p>
-          <p id="statEarnings" class="font-bold text-teal-700 text-sm">₺1.450</p>
-        </div>
-        <div class="text-center p-2 bg-teal-50/50 rounded-xl">
-          <p class="text-[10px] text-slate-500">Puan</p>
-          <p id="statRating" class="font-bold text-teal-700 text-sm">⭐ 4.9</p>
-        </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <p class="text-xs text-slate-500">Tahmini Hacim</p>
+        <p id="statVolume" class="text-xl font-extrabold text-teal-700 mt-1">₺0</p>
       </div>
-
-      <div id="bookingsList" class="space-y-3">
-        <p class="text-sm text-slate-400">Giriş yapın.</p>
-      </div>
-    </div>
-
-    <!-- SEKME 3: PROFİL -->
-    <div id="tab-profile" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center space-y-3">
-        <div class="relative w-20 h-20 mx-auto">
-          <img src="./logo.png" alt="Profil Logosu" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'" class="w-20 h-20 rounded-full object-cover border-2 border-teal-500" />
-          <span class="absolute bottom-0 right-0 bg-teal-600 text-white p-1 rounded-full text-[10px]"><i data-lucide="camera" class="w-3 h-3"></i></span>
-        </div>
-        <div>
-          <h3 id="profileName" class="font-bold text-base">Misafir Kullanıcı</h3>
-          <p id="profileRoleDetail" class="text-xs text-slate-500">Profilinizi tamamlayın</p>
-        </div>
-      </div>
-
-      <!-- Gelir Elde Etme Kartı -->
-      <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-4 border border-teal-100 flex items-center justify-between">
-        <div class="space-y-1">
-          <h4 class="font-bold text-sm text-teal-900">Temizlik Yaparak Para Kazan!</h4>
-          <p class="text-[11px] text-teal-700 leading-tight">Hemen başvuru yap, kendi saatlerini ve ücretini belirle.</p>
-          <button onclick="alert('Hizmet veren başvurunuz alındı! Evrak incelemesi sonrası size ulaşacağız.')" class="mt-2 bg-teal-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Başvur & Kazan</button>
-        </div>
-        <i data-lucide="wallet" class="w-10 h-10 text-teal-600 shrink-0 opacity-80"></i>
-      </div>
-
-      <!-- Menü Seçenekleri -->
-      <div class="bg-white rounded-2xl border border-slate-100 divide-y divide-slate-100 text-sm overflow-hidden">
-        <button onclick="alert('Kişisel bilgiler düzenleme yakında eklenecek.')" class="w-full flex justify-between items-center px-4 py-3 text-left hover:bg-slate-50">
-          <span class="flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-slate-400"></i> Kişisel Bilgiler</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="alert('Kayıtlı adres yönetimi yakında eklenecek.')" class="w-full flex justify-between items-center px-4 py-3 text-left hover:bg-slate-50">
-          <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i> Kayıtlı Adreslerim</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="alert('Ödeme yöntemleri yakında eklenecek.')" class="w-full flex justify-between items-center px-4 py-3 text-left hover:bg-slate-50">
-          <span class="flex items-center gap-2"><i data-lucide="credit-card" class="w-4 h-4 text-slate-400"></i> Ödeme Yöntemlerim</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
-        <button onclick="alert('Destek hattı: destek@temizevim.app')" class="w-full flex justify-between items-center px-4 py-3 text-left hover:bg-slate-50">
-          <span class="flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4 text-slate-400"></i> Destek & SSS</span>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-        </button>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <p class="text-xs text-slate-500">Hesap Tipi</p>
+        <p id="statRole" class="text-sm font-bold text-slate-800 mt-2">Uzman/Firma</p>
       </div>
     </div>
 
-  </main>
+    <div id="bookingsList" class="space-y-3">
+      <p class="text-sm text-slate-500">Randevularınızı görmek için giriş yapın.</p>
+    </div>
+  </section>
 
-  <!-- ALT NAVİGASYON -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 safe-bottom z-30">
-    <div class="max-w-md mx-auto flex justify-around py-2 text-xs font-medium text-slate-400">
-      <button id="nav-home" onclick="switchTab('home')" class="flex flex-col items-center gap-1 text-teal-600">
+  <!-- MOBİL ALT NAVİGASYON -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 safe-bottom z-40">
+    <div class="flex justify-around py-2 text-[11px] font-semibold text-slate-500">
+      <button id="mnav-home" onclick="switchTab('home')" class="flex flex-col items-center gap-0.5 text-teal-700">
         <i data-lucide="home" class="w-5 h-5"></i>
-        <span>Ana Sayfa</span>
+        <span>Keşfet</span>
       </button>
-      <button onclick="openBookingModal(null, 'Ev Temizliği', 1, 800)" class="flex flex-col items-center gap-1 hover:text-teal-600">
+      <button onclick="openBookingModal(null, 'Ev Temizliği', 1, 900)" class="flex flex-col items-center gap-0.5">
         <i data-lucide="calendar-plus" class="w-5 h-5"></i>
-        <span>Randevu Al</span>
+        <span>Randevu</span>
       </button>
-      <button id="nav-bookings" onclick="switchTab('bookings')" class="flex flex-col items-center gap-1 hover:text-teal-600">
+      <button id="mnav-bookings" onclick="switchTab('bookings')" class="flex flex-col items-center gap-0.5">
         <i data-lucide="clipboard-list" class="w-5 h-5"></i>
         <span>İşlerim</span>
       </button>
-      <button id="nav-profile" onclick="switchTab('profile')" class="flex flex-col items-center gap-1 hover:text-teal-600">
+      <button onclick="openAuthModal('customer')" class="flex flex-col items-center gap-0.5">
         <i data-lucide="user" class="w-5 h-5"></i>
-        <span>Profil</span>
+        <span>Hesap</span>
       </button>
     </div>
   </nav>
 
-  <!-- GİRİŞ / KAYIT MODALI -->
-  <div id="authModal" class="fixed inset-0 bg-black/50 hidden items-end sm:items-center justify-center z-50">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-lg">Giriş Yap / Kayıt Ol</h3>
-        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-slate-600">
+  <!-- GİRİŞ / KAYIT MODALI (GOOGLE + E-POSTA) -->
+  <div id="authModal" class="fixed inset-0 bg-slate-950/60 hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900">Temiz Evim Hesabı</h3>
+          <p class="text-xs text-slate-500">Google ile tek tıkla veya e-posta ile devam et</p>
+        </div>
+        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-slate-700">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="space-y-3">
+
+      <!-- GOOGLE GİRİŞ BUTONU -->
+      <button onclick="handleGoogleSignIn()"
+        class="w-full flex items-center justify-center gap-2.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm py-2.5 rounded-xl transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        Google ile Giriş Yap
+      </button>
+
+      <div class="relative flex items-center py-1">
+        <div class="flex-grow border-t border-slate-200"></div>
+        <span class="px-3 text-[11px] text-slate-400 uppercase">veya e-posta</span>
+        <div class="flex-grow border-t border-slate-200"></div>
+      </div>
+
+      <div class="space-y-2.5">
         <input id="authFullName" type="text" placeholder="Ad Soyad / Firma Adı (Kayıt için)" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
         <select id="authRole" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white">
           <option value="customer">Hizmet Almak İstiyorum (Müşteri)</option>
@@ -198,33 +219,36 @@
         <input id="authEmail" type="email" placeholder="E-posta adresiniz" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
         <input id="authPassword" type="password" placeholder="Şifreniz (en az 6 karakter)" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
       </div>
-      <div class="grid grid-cols-2 gap-2 pt-2">
-        <button onclick="handleSignIn()" class="bg-slate-900 text-white py-2.5 rounded-xl font-semibold text-sm">Giriş Yap</button>
-        <button onclick="handleSignUp()" class="bg-teal-600 text-white py-2.5 rounded-xl font-semibold text-sm">Kayıt Ol</button>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="handleSignIn()" class="bg-slate-900 text-white py-2.5 rounded-xl font-semibold text-sm hover:bg-slate-800">Giriş Yap</button>
+        <button onclick="handleSignUp()" class="bg-teal-600 text-white py-2.5 rounded-xl font-semibold text-sm hover:bg-teal-700">Kayıt Ol</button>
       </div>
       <p id="authMessage" class="text-xs text-center text-teal-700 font-medium"></p>
     </div>
   </div>
 
   <!-- RANDEVU MODALI -->
-  <div id="bookingModal" class="fixed inset-0 bg-black/50 hidden items-end sm:items-center justify-center z-50">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 id="bookingTitle" class="font-bold text-lg">Randevu Oluştur</h3>
-        <button onclick="closeModal('bookingModal')" class="text-slate-400 hover:text-slate-600">
+  <div id="bookingModal" class="fixed inset-0 bg-slate-950/60 hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="bookingTitle" class="font-bold text-lg text-slate-900">Randevu Oluştur</h3>
+        <button onclick="closeModal('bookingModal')" class="text-slate-400 hover:text-slate-700">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
+
       <div class="space-y-3 text-sm">
         <div>
           <label class="text-xs font-semibold text-slate-500">Ev / Alan Büyüklüğü</label>
-          <select id="bookingSize" onchange="updateTotal()" class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1 bg-white">
-            <option value="1+1|0">1+1 (Standart Fiyat)</option>
-            <option value="2+1|300">2+1 (+300 TL)</option>
-            <option value="3+1|600">3+1 (+600 TL)</option>
-            <option value="Villa|1200">Villa / Dubleks (+1200 TL)</option>
+          <select id="bookingSize" onchange="updateTotal()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 mt-1 bg-white">
+            <option value="1+1|0">1+1 Daire (Standart)</option>
+            <option value="2+1|350">2+1 Daire (+350 TL)</option>
+            <option value="3+1|700">3+1 Daire (+700 TL)</option>
+            <option value="Villa|1400">Villa / Dubleks (+1400 TL)</option>
           </select>
         </div>
+
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="text-xs font-semibold text-slate-500">Tarih</label>
@@ -236,20 +260,24 @@
               <option>09:00</option>
               <option>10:30</option>
               <option>13:00</option>
-              <option>15:00</option>
+              <option>15:30</option>
             </select>
           </div>
         </div>
+
         <div>
           <label class="text-xs font-semibold text-slate-500">Adres</label>
-          <input id="bookingAddress" type="text" placeholder="Mahalle, sokak, daire no..." class="w-full border border-slate-200 rounded-xl px-3 py-2 mt-1" />
+          <input id="bookingAddress" type="text" placeholder="Mahalle, sokak, bina/daire no..." class="w-full border border-slate-200 rounded-xl px-3 py-2.5 mt-1" />
         </div>
-        <div class="bg-teal-50 p-3 rounded-xl flex justify-between items-center">
+
+        <div class="bg-teal-50 border border-teal-100 p-3.5 rounded-xl flex justify-between items-center">
           <span class="font-medium text-teal-900">Tahmini Tutar</span>
-          <span id="bookingTotal" class="font-bold text-lg text-teal-700">800 TL</span>
+          <span id="bookingTotal" class="font-extrabold text-lg text-teal-700">900 TL</span>
         </div>
       </div>
-      <button id="submitBookingBtn" onclick="submitBooking()" class="w-full bg-teal-600 text-white py-3 rounded-xl font-bold text-sm hover:bg-teal-700 transition">
+
+      <button id="submitBookingBtn" onclick="submitBooking()"
+        class="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 rounded-xl font-bold text-sm transition">
         Randevuyu Onayla
       </button>
     </div>
@@ -258,25 +286,34 @@
   <script>
     const SUPABASE_URL = "https://bsvjwznzrvccqobktetr.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jVynnU0AaMEqvX3NgHfBOQ_KQNtOZvy";
-
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentUser = null;
     let currentProfile = null;
     let currentProviderId = null;
     let currentServiceId = 1;
-    let currentBasePrice = 800;
+    let currentBasePrice = 900;
     let allProviders = [];
 
+    const serviceCards = [
+      { id: 1, name: "Ev Temizliği", pros: "420+ uzman", rating: "4.9", price: 900, img: "./banner.jpeg" },
+      { id: 2, name: "Boş Ev Temizliği", pros: "180+ uzman", rating: "4.8", price: 1300, img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Ofis Temizliği", pros: "145+ firma", rating: "4.9", price: 1500, img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "İnşaat Sonrası", pros: "95+ ekip", rating: "4.8", price: 2600, img: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, name: "Koltuk Yıkama", pros: "110+ uzman", rating: "4.9", price: 750, img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Cam Temizliği", pros: "85+ uzman", rating: "4.7", price: 650, img: "https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=600&q=80" }
+    ];
+
     const fallbackProviders = [
-      { id: "null", name: "Zeynep Yılmaz", type: "Bireysel Uzman", rating: "4.9", reviews: 124, price: 280, badge: "Güvenilir" },
-      { id: "null", name: "Pırıl Temizlik A.Ş.", type: "Kurumsal Firma", rating: "4.8", reviews: 98, price: 350, badge: "Onaylı Firma" },
-      { id: "null", name: "Aylin Kaya", type: "Bireysel Uzman", rating: "5.0", reviews: 82, price: 300, badge: "Çok Tercih Edilen" }
+      { id: null, name: "Zeynep Yılmaz", type: "Bireysel Uzman", rating: "4.9", reviews: 184, price: 350, badge: "Güvenilir Uzman" },
+      { id: null, name: "Pırıl Temizlik A.Ş.", type: "Kurumsal Firma", rating: "4.8", reviews: 240, price: 420, badge: "Onaylı Firma" },
+      { id: null, name: "Aylin Kaya", type: "Bireysel Uzman", rating: "5.0", reviews: 96, price: 330, badge: "Yüksek Puan" }
     ];
 
     async function initApp() {
       lucide.createIcons();
       document.getElementById("bookingDate").value = new Date().toISOString().split("T")[0];
+      renderServices();
 
       const { data: { user } } = await sb.auth.getUser();
       currentUser = user;
@@ -284,124 +321,120 @@
       if (user) {
         document.getElementById("authBtn").innerText = "Hesabım";
         document.getElementById("logoutBtn").classList.remove("hidden");
-        const { data: prof } = await sb.from("profiles").select("*").eq("id", user.id).single();
-        currentProfile = prof;
-        if (prof) {
-          document.getElementById("welcomeText").innerText = `Merhaba, ${prof.full_name}! 👋`;
-          document.getElementById("profileName").innerText = prof.full_name;
-          const roleLabels = {
-            customer: "Müşteri Hesabı",
-            individual_cleaner: "Bireysel Uzman",
-            company: "Onaylı Firma"
-          };
-          const lbl = roleLabels[prof.role] || "Üye";
-          document.getElementById("roleBadge").innerText = lbl;
-          document.getElementById("profileRoleDetail").innerText = lbl;
+        const { data: prof } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
 
-          if (prof.role !== "customer") {
-            document.getElementById("providerStats").classList.remove("hidden");
+        if (!prof) {
+          const pendingRole = localStorage.getItem("temizevim_pending_role") || "customer";
+          const displayName = user.user_metadata?.full_name || user.email?.split("@")[0] || "Kullanıcı";
+          await sb.from("profiles").upsert({ id: user.id, full_name: displayName, role: pendingRole });
+          if (pendingRole !== "customer") {
+            await sb.from("provider_profiles").upsert({ id: user.id, business_name: pendingRole === "company" ? displayName : null, hourly_rate: 350 });
           }
+          localStorage.removeItem("temizevim_pending_role");
+        }
+
+        const { data: refreshedProf } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+        currentProfile = refreshedProf;
+        if (currentProfile) {
+          document.getElementById("welcomeText").innerText = `Merhaba, ${currentProfile.full_name} 👋`;
+          const labels = { customer: "Müşteri", individual_cleaner: "Bireysel Uzman", company: "Firma" };
+          document.getElementById("roleBadge").innerText = labels[currentProfile.role] || "Üye";
         }
       }
 
-      await loadServices();
       await loadProviders();
     }
 
-    async function loadServices() {
-      const { data: services } = await sb.from("services").select("*").order("id");
-      const list = (services && services.length > 0) ? services : [
-        { id: 1, name: "Ev Temizliği", icon_name: "home", base_price: 800 },
-        { id: 2, name: "Ofis", icon_name: "building", base_price: 1200 },
-        { id: 3, name: "İnşaat Sonrası", icon_name: "hammer", base_price: 2500 },
-        { id: 4, name: "Koltuk Yıkama", icon_name: "sofa", base_price: 600 }
-      ];
-
-      document.getElementById("servicesList").innerHTML = list.map(s => `
-        <button onclick="openBookingModal(null, '${s.name}', ${s.id}, ${s.base_price || 800})" class="flex flex-col items-center gap-1.5 group">
-          <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition shadow-sm">
-            <i data-lucide="${s.icon_name || 'sparkles'}" class="w-6 h-6"></i>
+    function renderServices() {
+      document.getElementById("servicesGrid").innerHTML = serviceCards.map(s => `
+        <button onclick="openBookingModal(null, '${s.name}', ${s.id}, ${s.price})"
+          class="bg-white border border-slate-200/80 rounded-xl overflow-hidden text-left hover:border-teal-500 hover:shadow-md transition group">
+          <div class="h-28 bg-slate-100 overflow-hidden">
+            <img src="${s.img}" alt="${s.name}" onerror="this.src='./banner.jpeg'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
           </div>
-          <span class="text-[11px] font-semibold text-slate-700 leading-tight">${s.name}</span>
+          <div class="p-3">
+            <h3 class="font-bold text-sm text-slate-900">${s.name}</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">${s.pros} • ⭐ ${s.rating}</p>
+            <p class="text-xs font-bold text-teal-700 mt-2">₺${s.price}'den başlayan</p>
+          </div>
         </button>
       `).join("");
-      lucide.createIcons();
     }
 
     async function loadProviders() {
       const { data: provs } = await sb
         .from("provider_profiles")
         .select("id, business_name, hourly_rate, rating, total_reviews, profiles(full_name, role)")
-        .limit(10);
+        .limit(12);
 
-      if (provs && provs.length > 0) {
-        allProviders = provs.map(p => ({
-          id: p.id,
-          name: p.business_name || p.profiles?.full_name || "Uzman",
-          type: p.profiles?.role === "company" ? "Kurumsal Firma" : "Bireysel Uzman",
-          rating: p.rating || "5.0",
-          reviews: p.total_reviews || 0,
-          price: p.hourly_rate || 300,
-          badge: p.profiles?.role === "company" ? "Onaylı Firma" : "Güvenilir"
-        }));
-      } else {
-        allProviders = fallbackProviders;
-      }
+      allProviders = (provs && provs.length > 0)
+        ? provs.map(p => ({
+            id: p.id,
+            name: p.business_name || p.profiles?.full_name || "Uzman",
+            type: p.profiles?.role === "company" ? "Kurumsal Firma" : "Bireysel Uzman",
+            rating: p.rating || "5.0",
+            reviews: p.total_reviews || 0,
+            price: p.hourly_rate || 350,
+            badge: p.profiles?.role === "company" ? "Onaylı Firma" : "Güvenilir Uzman"
+          }))
+        : fallbackProviders;
+
       renderProviders(allProviders);
     }
 
-    function filterProviders() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = allProviders.filter(p =>
-        p.name.toLowerCase().includes(q) || p.type.toLowerCase().includes(q)
-      );
+    function syncAndFilter(val) {
+      const q = val.toLowerCase().trim();
+      const filtered = allProviders.filter(p => p.name.toLowerCase().includes(q) || p.type.toLowerCase().includes(q));
       renderProviders(filtered);
     }
 
     function renderProviders(list) {
-      document.getElementById("providerCount").innerText = `${list.length} kayıt`;
-      document.getElementById("providersList").innerHTML = list.map(p => `
-        <div class="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img src="./logo.png" alt="${p.name}" onerror="this.style.display='none'" class="w-11 h-11 rounded-xl object-cover bg-teal-50 shrink-0" />
-            <div>
+      document.getElementById("providerCount").innerText = `${list.length} kayıt gösteriliyor`;
+      document.getElementById("providersGrid").innerHTML = list.map(p => `
+        <div class="bg-white border border-slate-200/80 rounded-xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="./logo.png" alt="${p.name}" onerror="this.style.display='none'" class="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" />
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <h4 class="font-bold text-xs text-slate-900">${p.name}</h4>
-                <span class="text-[9px] font-semibold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-full">${p.badge}</span>
+                <h4 class="font-bold text-sm text-slate-900 truncate">${p.name}</h4>
+                <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">${p.badge}</span>
               </div>
-              <p class="text-[10px] text-slate-500 mt-0.5">${p.type} • ⭐ ${p.rating} (${p.reviews})</p>
-              <p class="text-xs font-bold text-teal-700 mt-0.5">₺${p.price} / saat</p>
+              <p class="text-xs text-slate-500 mt-0.5">${p.type} • ⭐ ${p.rating} (${p.reviews})</p>
+              <p class="text-xs font-bold text-teal-700 mt-1">₺${p.price} / saat</p>
             </div>
           </div>
-          <button onclick="openBookingModal('${p.id}', '${p.name}', 1, ${p.price * 3})"
-            class="text-xs font-bold text-teal-700 border border-teal-600 px-3 py-2 rounded-xl hover:bg-teal-600 hover:text-white transition">
-            Randevu Al
+          <button onclick="openBookingModal(${p.id ? `'${p.id}'` : 'null'}, '${p.name}', 1, ${p.price * 3})"
+            class="text-xs font-bold text-teal-700 border border-teal-600 px-3 py-2 rounded-lg hover:bg-teal-600 hover:text-white transition shrink-0">
+            Teklif / Randevu
           </button>
         </div>
       `).join("");
-      lucide.createIcons();
+    }
+
+    function scrollToSection(id) {
+      switchTab("home");
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 50);
     }
 
     function switchTab(tab) {
       document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
       document.getElementById("tab-bookings").classList.toggle("hidden", tab !== "bookings");
-      document.getElementById("tab-profile").classList.toggle("hidden", tab !== "profile");
-
-      document.getElementById("nav-home").classList.toggle("text-teal-600", tab === "home");
-      document.getElementById("nav-bookings").classList.toggle("text-teal-600", tab === "bookings");
-      document.getElementById("nav-profile").classList.toggle("text-teal-600", tab === "profile");
-
+      document.getElementById("mnav-home").classList.toggle("text-teal-700", tab === "home");
+      document.getElementById("mnav-bookings").classList.toggle("text-teal-700", tab === "bookings");
       if (tab === "bookings") loadBookings();
     }
 
-    function openAuthModal() { document.getElementById("authModal").classList.replace("hidden", "flex"); }
+    function openAuthModal(defaultRole = "customer") {
+      document.getElementById("authRole").value = defaultRole;
+      document.getElementById("authModal").classList.replace("hidden", "flex");
+    }
     function closeModal(id) { document.getElementById(id).classList.replace("flex", "hidden"); }
 
     function openBookingModal(providerId, title, serviceId, basePrice) {
       currentProviderId = providerId;
       currentServiceId = serviceId;
       currentBasePrice = basePrice;
-      document.getElementById("bookingTitle").innerText = title;
+      document.getElementById("bookingTitle").innerText = `${title} — Randevu`;
       updateTotal();
       document.getElementById("bookingModal").classList.replace("hidden", "flex");
     }
@@ -409,6 +442,16 @@
     function updateTotal() {
       const [, extra] = document.getElementById("bookingSize").value.split("|");
       document.getElementById("bookingTotal").innerText = `${currentBasePrice + parseInt(extra, 10)} TL`;
+    }
+
+    async function handleGoogleSignIn() {
+      const selectedRole = document.getElementById("authRole").value;
+      localStorage.setItem("temizevim_pending_role", selectedRole);
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) document.getElementById("authMessage").innerText = "Google giriş hatası: " + error.message;
     }
 
     async function handleSignUp() {
@@ -423,11 +466,7 @@
       if (data.user) {
         await sb.from("profiles").upsert({ id: data.user.id, full_name, role });
         if (role !== "customer") {
-          await sb.from("provider_profiles").upsert({
-            id: data.user.id,
-            business_name: role === "company" ? full_name : null,
-            hourly_rate: 300
-          });
+          await sb.from("provider_profiles").upsert({ id: data.user.id, business_name: role === "company" ? full_name : null, hourly_rate: 350 });
         }
         document.getElementById("authMessage").innerText = "Kayıt başarılı! Giriş yapabilirsiniz.";
       }
@@ -437,12 +476,8 @@
       const email = document.getElementById("authEmail").value.trim();
       const password = document.getElementById("authPassword").value;
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        document.getElementById("authMessage").innerText = "Hata: " + error.message;
-      } else {
-        closeModal("authModal");
-        location.reload();
-      }
+      if (error) document.getElementById("authMessage").innerText = "Hata: " + error.message;
+      else { closeModal("authModal"); location.reload(); }
     }
 
     async function handleSignOut() {
@@ -453,7 +488,7 @@
     async function submitBooking() {
       if (!currentUser) {
         closeModal("bookingModal");
-        return openAuthModal();
+        return openAuthModal("customer");
       }
 
       const [homeSize, extra] = document.getElementById("bookingSize").value.split("|");
@@ -465,8 +500,8 @@
       if (!bookingDate || !address) return alert("Lütfen tarih ve adres girin.");
 
       let providerId = currentProviderId;
-      if (!providerId || providerId === "null") {
-        const { data: firstProv } = await sb.from("provider_profiles").select("id").limit(1).single();
+      if (!providerId) {
+        const { data: firstProv } = await sb.from("provider_profiles").select("id").limit(1).maybeSingle();
         providerId = firstProv ? firstProv.id : currentUser.id;
       }
 
@@ -499,7 +534,7 @@
     async function loadBookings() {
       const container = document.getElementById("bookingsList");
       if (!currentUser) {
-        container.innerHTML = `<p class="text-sm text-slate-400">Giriş yapın.</p>`;
+        container.innerHTML = `<p class="text-sm text-slate-500">Randevularınızı görmek için giriş yapın.</p>`;
         return;
       }
 
@@ -509,43 +544,51 @@
         .or(`customer_id.eq.${currentUser.id},provider_id.eq.${currentUser.id}`)
         .order("created_at", { ascending: false });
 
-      if (error) return (container.innerHTML = `<p class="text-sm text-red-500">${error.message}</p>`);
+      if (error) return (container.innerHTML = `<p class="text-sm text-red-600">${error.message}</p>`);
+
+      const isProvider = currentProfile && currentProfile.role !== "customer";
+      const statsEl = document.getElementById("providerStats");
+      if (isProvider) {
+        statsEl.classList.remove("hidden");
+        statsEl.classList.add("grid");
+        const list = data || [];
+        document.getElementById("statCount").innerText = list.length;
+        document.getElementById("statVolume").innerText = `₺${list.reduce((sum, x) => sum + Number(x.total_price || 0), 0)}`;
+        document.getElementById("statRole").innerText = currentProfile.role === "company" ? "Firma" : "Bireysel Uzman";
+      }
+
       if (!data || data.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-400">Henüz randevu bulunmuyor.</p>`;
-        return;
+        return (container.innerHTML = `<p class="text-sm text-slate-500">Henüz randevu kaydı yok.</p>`);
       }
 
       const statusMap = {
         pending: ["Bekliyor", "bg-amber-50 text-amber-700"],
         accepted: ["Onaylandı", "bg-emerald-50 text-emerald-700"],
         completed: ["Tamamlandı", "bg-teal-50 text-teal-700"],
-        cancelled: ["İptal Edildi", "bg-rose-50 text-rose-700"]
+        cancelled: ["İptal", "bg-rose-50 text-rose-700"]
       };
 
       container.innerHTML = data.map(b => {
         const [label, cls] = statusMap[b.status] || [b.status, "bg-slate-100 text-slate-600"];
-        const isProvider = currentProfile && currentProfile.role !== "customer";
-
         return `
-          <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2">
+          <div class="bg-white border border-slate-200/80 rounded-xl p-4 space-y-2">
             <div class="flex justify-between items-center">
-              <span class="font-bold text-xs text-slate-800">${b.booking_date} • ${b.time_slot}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${cls}">${label}</span>
+              <span class="font-bold text-sm text-slate-900">${b.booking_date} • ${b.time_slot}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${cls}">${label}</span>
             </div>
-            <p class="text-xs text-slate-500">${b.home_size || "1+1"} • ${b.address}</p>
-            <div class="flex justify-between items-center pt-2 border-t border-slate-50">
-              <span class="font-bold text-teal-700 text-sm">₺${b.total_price}</span>
+            <p class="text-xs text-slate-600">${b.home_size || "1+1"} • ${b.address}</p>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+              <span class="font-extrabold text-teal-700 text-sm">₺${b.total_price}</span>
               ${isProvider && b.status === "pending" ? `
-                <div class="flex gap-1.5">
-                  <button onclick="updateBookingStatus('${b.id}', 'accepted')" class="text-[11px] bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-semibold">Onayla</button>
-                  <button onclick="updateBookingStatus('${b.id}', 'cancelled')" class="text-[11px] bg-rose-50 text-rose-600 px-2.5 py-1 rounded-lg font-semibold">Reddet</button>
+                <div class="flex gap-2">
+                  <button onclick="updateBookingStatus('${b.id}', 'accepted')" class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-semibold">Onayla</button>
+                  <button onclick="updateBookingStatus('${b.id}', 'cancelled')" class="text-xs bg-rose-50 text-rose-700 px-3 py-1.5 rounded-lg font-semibold">Reddet</button>
                 </div>
               ` : ""}
             </div>
           </div>
         `;
       }).join("");
-      lucide.createIcons();
     }
 
     async function updateBookingStatus(id, status) {
